@@ -1,0 +1,102 @@
+/* Hallmark · theme: custom · genre: editorial · hero: Poster · posture: restrained · redesign: full · signature: Suburban at the terminal */
+/* Critique · An arrival scene carries the first screen. Local details and the reservation terms do the rest. */
+/* Hallmark · waive 23 · Book a ride is the only light control above the fold · Amber light in the terminal photograph accounts for the larger sampled area. */
+:root {
+  --chauffeur-stone: #EDEAE3;
+  --chauffeur-ink: #171716;
+  --chauffeur-muted: #56544F;
+  --chauffeur-stone-rule: #C7C1B6;
+  --chauffeur-hero-scrim: rgb(9 10 12 / .76);
+  --chauffeur-hero-shade: rgb(9 10 12 / .37);
+  --chauffeur-fade: rgb(9 10 12 / 0);
+  --chauffeur-section: clamp(4rem, 9vw, 8rem);
+}
+
+.chauffeur-site {
+  color: var(--color-on-dark);
+  background: var(--color-dark);
+}
+
+.chauffeur-site h1, .chauffeur-site h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.chauffeur-site h2 { font-size: clamp(2.55rem, 5vw, 5rem); }
+.chauffeur-header { position: relative; z-index: 2; border-bottom: 1px solid var(--color-border); }
+.chauffeur-header-inner, .chauffeur-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+
+.chauffeur-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 clamp(.6rem, 2.8vw, 2rem); }
+.chauffeur-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-muted-on-dark); font-size: .9rem; }
+.chauffeur-nav a:hover { color: var(--color-on-dark); text-decoration: underline; text-underline-offset: .3em; }
+
+.chauffeur-hero { position: relative; isolation: isolate; background: var(--color-dark); color: var(--color-on-dark); }
+.chauffeur-hero-image { position: absolute; inset: 0 0 auto; height: clamp(15rem, 77vw, 31rem); z-index: -1; }
+.chauffeur-hero-image img { object-fit: cover; object-position: right center; }
+.chauffeur-hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--chauffeur-fade) 57%, var(--color-dark));
+}
+.chauffeur-hero-content { display: flex; align-items: center; padding-block: clamp(14rem, 72vw, 26rem) 2.8rem; }
+.chauffeur-hero h1 { max-width: 13ch; font-size: clamp(3.25rem, 10vw, 7.1rem); }
+.chauffeur-hero-copy p { margin-block: .9rem 1.4rem; font-size: clamp(1rem, 1.7vw, 1.15rem); color: var(--color-muted-on-dark); }
+.chauffeur-site .button-light { min-width: 9.25rem; }
+.chauffeur-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1rem; border-top: 1px solid var(--color-border); }
+.chauffeur-facts li { padding-block: .75rem; border-bottom: 1px solid var(--color-border); font-size: .875rem; color: var(--color-muted-on-dark); }
+.chauffeur-facts li:last-child { border-bottom: 0; }
+
+.chauffeur-services { background: var(--chauffeur-stone); color: var(--chauffeur-ink); }
+.chauffeur-service-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.8rem 3rem; align-items: start; padding-block: var(--chauffeur-section); }
+.chauffeur-service-list { border-bottom: 1px solid var(--chauffeur-stone-rule); }
+.chauffeur-service-list > div { border-top: 1px solid var(--chauffeur-stone-rule); padding-block: 1rem; }
+.chauffeur-service-list dt { font-weight: 650; font-size: 1.08rem; }
+.chauffeur-service-list dd { margin-top: .35rem; color: var(--chauffeur-muted); line-height: 1.55; }
+
+.chauffeur-vehicle { background: var(--color-tint); color: var(--color-on-dark); }
+.chauffeur-vehicle-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.8rem 3rem; align-items: center; padding-block: var(--chauffeur-section); }
+.chauffeur-vehicle-copy p, .chauffeur-driver p, .chauffeur-reservation-layout > div > p { max-width: 36ch; color: var(--color-muted-on-dark); line-height: 1.65; }
+.chauffeur-vehicle-copy p, .chauffeur-reservation-layout > div > p { margin-top: 1rem; }
+.chauffeur-cabin { position: relative; aspect-ratio: 1.55; }
+.chauffeur-cabin img { object-fit: cover; }
+.chauffeur-driver { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem 3rem; padding-block: var(--chauffeur-section); }
+.chauffeur-driver p { max-width: 44ch; font-size: clamp(1rem, 2vw, 1.25rem); }
+.chauffeur-reservation { border-block: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-on-dark); }
+.chauffeur-reservation-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; align-items: start; padding-block: var(--chauffeur-section); }
+.chauffeur-reservation-layout .booking-form { border-color: var(--color-border); }
+
+@media (max-width: 440px) {
+  .chauffeur-nav a { font-size: .82rem; }
+}
+@media (max-width: 359px) {
+  .chauffeur-header .brand svg { display: none; }
+}
+@media (min-width: 650px) {
+  .chauffeur-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0; }
+  .chauffeur-facts li { border: 0; padding-block: 1.45rem; }
+  .chauffeur-facts li + li { padding-left: 1.15rem; border-left: 1px solid var(--color-border); }
+}
+@media (min-width: 821px) {
+  .chauffeur-header { position: absolute; inset: 0 0 auto; background: var(--chauffeur-hero-scrim); }
+  .chauffeur-hero-image { inset: 0; height: auto; }
+  .chauffeur-hero-image img { object-position: right center; }
+  .chauffeur-hero-image::after {
+    background: linear-gradient(to right, var(--chauffeur-hero-scrim), var(--chauffeur-hero-shade) 42%, var(--chauffeur-fade) 66%);
+  }
+  .chauffeur-hero-content { min-height: clamp(40rem, 88svh, 60rem); padding-block: 6rem 3rem; }
+  .chauffeur-hero h1 { font-size: clamp(4.35rem, 6.5vw, 6.65rem); }
+  .chauffeur-service-layout, .chauffeur-vehicle-layout, .chauffeur-driver, .chauffeur-reservation-layout {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  }
+  .chauffeur-driver { align-items: center; }
+}

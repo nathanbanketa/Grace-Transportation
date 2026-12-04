@@ -44,3 +44,9 @@ Updated 2026-11-27.
 - After reviewing the editorial redesign, the owner requested a larger vehicle background, a darker theme and shorter copy. The opening uses the existing illustration edge to edge, with a crop for phones and a single booking action. Shared charcoal tokens extend into the booking and driver screens.
 - The booking flow, database and provider configuration are unchanged by this refinement.
 - Lint, type checking, nine tests, and the production build passed. Chromium covered phone, tablet and desktop, including a 320 px booking and driver workflow with a local fixture. Hallmark reported no failures or warnings and documented the photograph’s light tones as a palette-audit exception.
+
+## Reference-deck homepage redesign
+
+- The first pass uses a dusk arrival image, an advance-booking summary, a light service directory, an illustrative cabin detail and a short driver introduction. The booking form and private driver workflows use their existing integration paths.
+- The reference deck is linked in `DESIGN.md`. Replace the two illustrative images with owner-approved photography when available. Confirm actual seating, luggage capacity, business contact details and proposed service claims before presenting them to customers.
+- The Cloud build, lint, TypeScript and nine tests passed. Chromium verified phone, tablet and desktop, and a local fixture covered booking, sign-in and driver actions. Deploy through the current Vercel project with its existing settings.

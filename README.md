@@ -8,7 +8,7 @@ Use Node.js 22 or later. Install with `npm ci`, copy `.env.example` to `.env.loc
 
 ## Design references
 
-Read [DESIGN.md](DESIGN.md) and the [design audit](docs/design-audit.md) before changing the UI. Design skills are versioned in `.agents/skills/` so Codex Cloud sessions can use them directly from the checkout.
+Read [DESIGN.md](DESIGN.md) for the current UI baseline. Save optional briefs and examples under [design/references/](design/references/README.md), then name the file in the task. Use `$hallmark` when you want the vendored design skill for that task. The [design audit](docs/design-audit.md) records earlier work.
 
 ## How reservations work
 

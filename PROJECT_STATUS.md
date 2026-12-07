@@ -7,6 +7,11 @@ Updated 2026-11-27.
 - [GitHub repository](https://github.com/nathanbanketa/Grace-Transportation) contains the public site and driver dashboard. PR #1 established the initial app on `main`. The reservation expansion is on `codex/reservation-management`.
 - The owner uses a phone. Codex performs development, test and Git operations in Cloud and opens pull requests. Browser provider setup is in the README.
 
+## Agent and design workflow (2026-12-07)
+
+- Hallmark is available by explicit request. Named references under `design/references/` are optional design inputs, and the existing functional and accessibility checks still apply.
+- Parallel work uses the current homepage, booking and driver boundaries. This change touches only guidance and skill metadata. Review the homepage in PR #6 separately; no runtime, migration or provider changes are needed for this cleanup.
+
 ## Implemented
 
 - The original public layout and booking form are preserved. Intake now uses transactional request deduplication, private quota keys, rate limits and validated PostgreSQL persistence.

@@ -1,5 +1,6 @@
 "use client";
 
+import { DateTime } from "luxon";
 import { useRef, useState, type FormEvent } from "react";
 import { airports, tripTypes, tripStepSchema, contactSchema } from "@/lib/booking";
 
@@ -9,7 +10,8 @@ const labels: Record<keyof typeof initial, string> = {
   passengers:"Passengers", luggage:"Luggage count", airport:"Airport", airportName:"Airport name or code", airportDirection:"Airport service", flight:"Flight number",
   name:"Full name", email:"Email address", phone:"Phone number",
 };
-const steps = ["Trip details", "Contact details", "Review"];
+const steps = ["Trip", "Contact", "Review"];
+const fullRowFields = ["tripType", "airport", "airportName", "name"];
 const fieldErrors: Record<keyof typeof initial, string> = {
   pickup: "Enter a pickup address or location.", destination: "Enter a destination address or location.",
   date: "Choose a pickup date.", time: "Choose a pickup time.", tripType: "Select a trip type.",
@@ -19,9 +21,59 @@ const fieldErrors: Record<keyof typeof initial, string> = {
   name: "Enter your full name.", email: "Enter a valid email address.", phone: "Enter a valid phone number.",
 };
 
+type FieldName = keyof typeof initial;
+
+function BookingReview({ values, sending, onEdit }: {
+  values: typeof initial;
+  sending: boolean;
+  onEdit: (step: 0 | 1) => void;
+}) {
+  const pickup = DateTime.fromISO(`${values.date}T${values.time}`, {
+    zone: "America/Chicago", locale: "en-US",
+  });
+  const trip: FieldName[] = ["pickup", "destination", "date", "time", "tripType", "passengers", "luggage"];
+  if (values.tripType === "Airport transfer") {
+    trip.push(values.airport === "Other airport" ? "airportName" : "airport", "airportDirection", "flight");
+  }
+  const display = {
+    ...values,
+    date: pickup.toLocaleString(DateTime.DATE_MED_WITH_WEEKDAY),
+    time: pickup.toLocaleString(DateTime.TIME_SIMPLE),
+  };
+
+  function group(title: string, step: 0 | 1, keys: FieldName[]) {
+    return <section>
+      <div className="flex items-baseline justify-between gap-3">
+        <h4>{title}</h4>
+        <button
+          type="button"
+          aria-label={`Edit ${title.toLowerCase()}`}
+          className="min-h-11 min-w-11 cursor-pointer text-sm underline underline-offset-4 hover:text-secondary disabled:cursor-wait disabled:opacity-55"
+          disabled={sending}
+          onClick={() => onEdit(step)}
+        >Edit</button>
+      </div>
+      <dl className="grid gap-3 sm:grid-cols-2">
+        {keys.map((key) => (
+          <div key={key} className={fullRowFields.includes(key) ? "col-span-full" : ""}>
+            <dt className="text-sm text-secondary">{labels[key]}</dt>
+            <dd className="wrap-anywhere">{display[key]}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>;
+  }
+
+  return <div className="booking-review">
+    {group("Trip details", 0, trip)}
+    {group("Contact details", 1, ["name", "email", "phone"])}
+  </div>;
+}
+
 export function BookingForm() {
   const [values, setValues] = useState(initial);
   const [step, setStep] = useState(0);
+  const [editingTrip, setEditingTrip] = useState(false);
   const [issues, setIssues] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
@@ -32,6 +84,7 @@ export function BookingForm() {
   function move(next: number) {
     setIssues({});
     setError("");
+    setEditingTrip(step === 2 && next === 0);
     setStep(next);
     requestAnimationFrame(() => heading.current?.focus());
   }
@@ -45,7 +98,7 @@ export function BookingForm() {
         requestAnimationFrame(() => document.querySelector<HTMLElement>("#booking-form [aria-invalid=true]")?.focus());
         return;
       }
-      move(step + 1);
+      move(editingTrip ? 2 : step + 1);
       return;
     }
 
@@ -85,7 +138,7 @@ export function BookingForm() {
         setValues((previous) => ({ ...previous, [name]: value }));
       },
     };
-    return <div className="field">
+    return <div className={fullRowFields.includes(name) ? "field col-span-full" : "field"}>
       <label htmlFor={props.id}>{labels[name]}</label>
       {options ? <select {...props}><option value="">Select an option</option>{options.map((option) => <option key={option}>{option}</option>)}</select>
         : <input {...props} type={type} autoComplete={autoComplete} min={type === "number" ? (name === "passengers" ? 1 : 0) : undefined} />}
@@ -100,30 +153,28 @@ export function BookingForm() {
   </div>;
 
   return <form id="booking-form" className="booking-form" onSubmit={submit} noValidate aria-busy={sending}>
-    <ol className="steps" aria-label="Booking progress">{steps.map((label, index) => <li key={label} aria-current={index === step ? "step" : undefined}>{label}</li>)}</ol>
-    <h3 ref={heading} tabIndex={-1} className="sr-only">{steps[step]}</h3>
-    {step < 2 && <p className="booking-help">All displayed fields are required.</p>}
-    {error && <p className="error mb-4" role="alert">{error}</p>}
+    <ol className="steps" aria-label="Booking progress">
+      {steps.map((label, index) => (
+        <li key={label} aria-current={index === step ? "step" : undefined}>
+          {index === step ? <h3 ref={heading} tabIndex={-1}>{label}</h3> : label}
+        </li>
+      ))}
+    </ol>
+    {step < 2 && <p className="booking-help">All fields are required.</p>}
     {step === 0 && <div className="fields">
       {field("pickup")}{field("destination")}{field("date", undefined, "date")}{field("time", undefined, "time")}
       {field("tripType", tripTypes)}{field("passengers", undefined, "number")}{field("luggage", undefined, "number")}
       {values.tripType === "Airport transfer" && <>{field("airport", airports)}{values.airport === "Other airport" && field("airportName")}{field("airportDirection", ["Arrival pickup", "Departure drop-off"])}{field("flight")}</>}
     </div>}
     {step === 1 && <div className="fields">{field("name", undefined, "text", "name")}{field("email", undefined, "email", "email")}{field("phone", undefined, "tel", "tel")}</div>}
-    {step === 2 && <div className="booking-review">
-      {([
-        ["Route", ["pickup", "destination", "date", "time"]],
-        ["Trip details", ["tripType", "passengers", "luggage", ...(values.tripType === "Airport transfer" ? ["airport", ...(values.airport === "Other airport" ? ["airportName"] : []), "airportDirection", "flight"] : [])]],
-        ["Contact", ["name", "email", "phone"]],
-      ] as [string, (keyof typeof initial)[]][]).map(([title, keys]) => <section key={title}>
-        <h4>{title}</h4>
-        <dl className="summary">{keys.map((key) => <div key={key}><dt>{labels[key]}</dt><dd>{values[key]}</dd></div>)}</dl>
-      </section>)}
-    </div>}
+    {step === 2 && <BookingReview values={values} sending={sending} onEdit={move} />}
+    {error && <p className="error mt-4" role="alert">{error}</p>}
     <p className="sr-only" role="status">{sending ? "Submitting your booking request." : ""}</p>
     <div className="actions">
       {step > 0 && <button type="button" className="button button-outline" disabled={sending} onClick={() => move(step - 1)}>Back</button>}
-      <button type="submit" className="button button-light" disabled={sending}>{step === 0 ? "Continue to Booking Details" : step === 1 ? "Review Request" : sending ? "Submitting…" : "Submit Booking Request"}</button>
+      <button type="submit" className="button button-light" disabled={sending}>
+        {step === 0 && !editingTrip ? "Add contact details" : step < 2 ? "Review request" : sending ? "Submitting…" : "Submit request"}
+      </button>
     </div>
   </form>;
 }

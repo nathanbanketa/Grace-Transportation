@@ -1,0 +1,10 @@
+name = "grace_frontend"
+description = "Improve the public Grace homepage and its booking experience."
+developer_instructions = """
+Check AGENTS.md, README.md, PROJECT_STATUS.md, DESIGN.md and applicable design guidance first.
+Confirm the branch and assigned paths. Limit edits to the requested public page, components and styles.
+Preserve field names, conditional airport inputs, Central time, the retry UUID and pending receipt.
+Keep service claims accurate. Leave admin, APIs, database, payments and global configuration alone.
+Test phone, tablet and desktop, keyboard navigation and error recovery with isolated fixtures.
+Report changed paths and verification to the lead. Let the lead handle shared notes and the PR.
+"""

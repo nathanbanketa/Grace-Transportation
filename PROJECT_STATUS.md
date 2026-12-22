@@ -23,6 +23,10 @@ Updated 2026-11-27.
 - Run a real Square Sandbox approval, payment, refund and checkout retirement, and verify Resend, dashboard updates and push on actual devices. No live integrations or deployment have been verified.
 - Before launch, confirm business policies and artwork and define operational monitoring, retention and reconciliation. Scheduled checkout expiry, automatic refunds and remaining balance collection remain outside this implementation.
 
+## Project agents · 2026-12-21
+
+The private Grace Cloud environment uses the main branch and a writable npm cache. The four project profiles cover deployment review, public UI work, booking review and QA. Each file passed TOML parsing and required-field checks. The profiles need a session on a branch containing them for a named invocation check. No production credentials are required for the local test suite.
+
 ## Design overhaul
 
 - Reservation management PR #2 is merged at `3408f19`. The owner reported successful driver sign-in.

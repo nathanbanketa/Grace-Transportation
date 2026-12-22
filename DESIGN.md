@@ -1,6 +1,6 @@
 # Grace Transportation design system
 
-The current implementation is a custom Hallmark direction for a Dallas and Fort Worth private SUV service. Read the vendored [Hallmark skill](.agents/skills/hallmark/SKILL.md) before a visual redesign. The earlier dark styling, layout and image are historical choices. The owner granted discretion over appearance.
+This document describes the current design for a Dallas–Fort Worth private SUV service. Use it as a baseline, not a fixed brief: a task may choose different colors, type, layout, photography or copy. [Task-specific design references](design/references/README.md) are optional inputs. The vendored [Hallmark skill](.agents/skills/hallmark/SKILL.md) is available when explicitly requested, not a prerequisite for a redesign.
 
 ## The public site
 
@@ -30,4 +30,4 @@ The driver workspace uses the same charcoal surfaces, off-white text and distinc
 
 ## Inspection and release
 
-Review rendered photos, type, clipping, reading order and tap targets on phone, tablet and desktop. Exercise booking validation, review, retry and receipt, authentication, driver destinations and the schedule action. Keep backend routes, field names and provider workflows compatible. Use local fixtures for repeatable UI verification. Document any live-provider coverage separately. Run lint, type checking, tests, production build and Hallmark’s public render audit before opening the PR.
+Review rendered photos, type, clipping, reading order and tap targets on phone, tablet and desktop. Exercise booking validation, review, retry and receipt, authentication, driver destinations and the schedule action. Keep backend routes, field names and provider workflows compatible. Use local fixtures for repeatable UI verification. Document any live-provider coverage separately. Run lint, type checking, tests and the production build before opening the PR. Run a Hallmark audit only when the task explicitly calls for it.

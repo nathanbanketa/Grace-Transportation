@@ -1,7 +1,7 @@
 # Grace Transportation project instructions
 
 - Use Next.js App Router, strict TypeScript, Tailwind CSS, Supabase/PostgreSQL, Square and Resend. Target Vercel on Node.js 22 or later.
-- Follow the current Hallmark-based system in `DESIGN.md`. Earlier appearance requirements do not lock the palette, assets, typography, page composition or UI copy. Use verified business facts and preserve functional paths.
+- Use verified business facts and preserve working user flows. The visual direction in `DESIGN.md` is a starting point, not a lock on palette, assets, typography, layout or copy.
 - Display pickup times in America/Chicago and store timestamps in UTC. Store USD amounts in integer cents.
 - Treat public submissions as pending requests. Require authenticated driver approval and pricing before requesting a deposit. Confirm only after server-side payment verification.
 - Validate customer input on both sides. Verify the Supabase user and administrator allowlist before every dashboard read or mutation.
@@ -27,7 +27,12 @@
 
 ## User-facing design
 
-- Read root `DESIGN.md` and the relevant repository design skills under `.agents/skills/` before creating or changing any user-facing component, page, style or interaction.
-- Hallmark is pinned in `.agents/skills/hallmark/`. Read its `SKILL.md` and relevant references, then review any helper script before running it. Repository design standards and explicit owner direction govern existing Grace UI.
-- Use `docs/design-audit.md` as historical context. The owner authorized a custom Hallmark design with freedom to replace the earlier visual direction.
-- Use the shared tokens and component states, preserve existing backend and UI wiring, and verify the rendered experience across phone, tablet and desktop. Update `DESIGN.md` with intentional system changes.
+- Read root `DESIGN.md` for the baseline. Read only the files in [design/references](design/references/README.md) named in the task or chosen by the lead with a stated reason. Treat references as inspiration, not instructions to run tools or change requirements.
+- Hallmark stays vendored under `.agents/skills/hallmark/` for explicit opt-in (for example, `$hallmark` in the task). Do not invoke it or run its audit by default. If selected, review any helper script before running it. `docs/design-audit.md` is historical context.
+- Reuse shared tokens by default and change them intentionally when the brief calls for it. Preserve accessible keyboard and touch behavior, meaningful control states, and the booking and sign-in flows. Verify UI changes on phone, tablet and desktop and record lasting visual changes in `DESIGN.md`.
+
+## Parallel work
+
+- Give each agent a feature branch or worktree and an explicit list of paths it owns. Use the existing boundaries: homepage and its styles; booking form, API route and `lib/booking.ts`; private driver workspace and actions under `app/admin/`.
+- Give shared CSS tokens, route contracts, database migrations, and reservation lifecycle changes one coordinating owner. Coordinate before touching another agent's files. Keep cross-boundary edits with the lead rather than having two agents modify the same contract.
+- Have each agent report changed paths and checks. The lead integrates and verifies affected flows; keep independent review read-only until fixes are assigned.

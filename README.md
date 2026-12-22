@@ -88,6 +88,19 @@ The deployment runs a daily recovery job at approximately 12:00 UTC. Immediate p
 - Configure operational monitoring, retention and backup procedures. Refunds and remaining balances are handled manually in Square. The dashboard tracks verified deposit receipts and refunds; it does not provide full accounting. Automatic expiry of unpaid slot holds is not implemented. Review and cancel expired checkouts from the dashboard.
 - Keep `BOOKING_RATE_LIMIT_SECRET` stable across deployments. Rotate with a planned cutover because changing it resets short-window deduplication and quota keys.
 
+## Reusable project agents
+
+In a Codex session with project agents enabled, ask the lead to delegate by name. For example, “Use grace_deployment and grace_booking to check launch readiness in parallel. Have grace_qa verify the same commit. Report blockers without making changes.”
+
+| Agent | Scope |
+| --- | --- |
+| `grace_deployment` | Compare GitHub and Vercel revisions, preview status and provider readiness. |
+| `grace_frontend` | Implement the assigned public interface change and exercise the affected flow. |
+| `grace_booking` | Trace scheduling, retries and payment state against migrations and tests. |
+| `grace_qa` | Run the checks below, identify missing coverage and report reproducible problems. |
+
+The profiles live in `.codex/agents/`. They inherit available permissions. The audit and QA roles are instructed to leave tracked files unchanged. Give a frontend task explicit paths on a feature branch. The lead owns shared files, integration checks and the pull request. Use isolated fixtures and keep credentials out of the checkout.
+
 ## Checks for Codex Cloud agents
 
 ```sh

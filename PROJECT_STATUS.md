@@ -1,6 +1,12 @@
 # Project status
 
-Updated 2026-11-27.
+Updated 2026-12-21.
+
+## Public booking review · 2026-12-21
+
+Riders can edit trip or contact details from review, see the pickup in Central time and retry a failed submission with the original request ID. The public form uses shorter step names and stacks the review fields on small screens.
+
+Lint, type checking, all nine tests, the production build and the public render audit passed in an isolated sandbox. Chromium covered 320, 390, 768 and 1440 px, including keyboard focus, airport fields, editing both sections, a simulated failure, retry and a pending receipt. The audit retained the existing hero image waiver. The browser used a mocked booking endpoint. Verify real persistence and delivery in a separate test environment before accepting rides.
 
 ## Repository and workflow
 
